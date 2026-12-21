@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas from Razorpay AI Labs</title>
+<style>
+html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+  background: #000; color: #c9d1d9; overflow: hidden;
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+.bar { position: absolute; left: 0; top: 0; height: 55px; background: #121824; border-bottom: 1px solid #222c3e; }
+#left { position: absolute; left: 0; top: 0; width: 1040px; height: 1080px; }
+#left .bar { width: 1040px; }
+#badge { position: absolute; left: 20px; top: 11px; width: 216px; height: 34px; border-radius: 8px;
+  background: #072654; color: #fff; font-weight: bold; font-size: 19px; line-height: 34px; text-align: center; }
+.tel { position: absolute; top: 18px; font-size: 19px; line-height: 24px; color: #96a2b2; white-space: pre; }
+#ctl { position: absolute; right: 18px; top: 10px; display: flex; gap: 8px; }
+#ctl button { font-family: inherit; font-size: 16px; color: #c9d1d9; background: #0e131c; border: 1px solid #2d3a50;
+  border-radius: 6px; padding: 0 12px; height: 36px; cursor: pointer; }
+#ctl button:hover { background: #172033; }
+#tree { position: absolute; left: 0; top: 56px; width: 1040px; height: 1024px; }
+.line { position: absolute; left: 0; width: 1040px; text-align: center; white-space: pre; }
+.wrap { position: relative; display: inline-block; }
+.wrap .ghost { visibility: hidden; }
+.wrap .live { position: absolute; left: 0; top: 0; }
+#greet { top: 932px; font-weight: bold; font-size: 38px; line-height: 46px; color: #ff5464;
+  text-shadow: 0 0 10px rgba(255,84,100,.65), 0 0 28px rgba(255,84,100,.35); }
+#cur { display: inline-block; width: 18px; height: 38px; margin-left: 2px; background: #ff5464; vertical-align: -6px; }
+#sub { top: 996px; font-weight: bold; font-size: 28px; line-height: 34px; color: #3395ff; text-shadow: 0 0 10px rgba(51,149,255,.5); }
+#right { position: absolute; left: 1040px; top: 0; width: 880px; height: 1080px; background: #0e131c;
+  border-left: 2px solid #222c3e; box-sizing: border-box; }
+#right .bar { width: 878px; }
+.dot { position: absolute; top: 20px; width: 14px; height: 14px; border-radius: 50%; }
+#tab { position: absolute; left: 138px; top: 12px; width: 330px; height: 44px; background: #0e131c;
+  font-size: 19px; line-height: 44px; padding-left: 20px; box-sizing: border-box; }
+#lang { position: absolute; right: 30px; top: 16px; font-size: 19px; color: #6e7c8c; }
+#code { position: absolute; left: 0; top: 56px; width: 878px; height: 974px; overflow: hidden; }
+#cin { position: absolute; left: 0; top: 0; width: 878px; padding-top: 20px; }
+#hl { position: absolute; left: 0; width: 878px; height: 28px; background: rgba(34,54,86,.6); }
+.l { position: relative; height: 28px; line-height: 28px; font-size: 20px; white-space: pre; }
+.n { display: inline-block; width: 60px; margin-right: 20px; text-align: right; color: #465262; }
+.kw { color: #ff7b72; } .str { color: #a5d6ff; } .num { color: #79c0ff; } .com { color: #6e7c8c; }
+.fn { color: #d2a8ff; } .txt { color: #c9d1d9; } .sec { color: #7ee787; }
+#foot { position: absolute; left: 0; top: 1030px; width: 878px; height: 49px; background: #121824;
+  border-top: 1px solid #222c3e; font-size: 19px; line-height: 48px; color: #96a2b2; }
+#foot i { position: absolute; left: 24px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: #27c93f; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="left">
+    <div class="bar"></div>
+    <div id="badge">RAZORPAY AI LABS</div>
+    <div class="tel" id="rot" style="left:290px"></div>
+    <div class="tel" id="par" style="left:560px"></div>
+    <div id="ctl"><button id="pp" title="Pause or play">&#10074;&#10074;</button>
+      <button id="snd" title="Turn the music on or off">&#9834; sound off</button></div>
+    <canvas id="tree" width="1040" height="1024"></canvas>
+    <div class="line" id="greet"><span class="wrap"><span class="ghost">* MERRY CHRISTMAS &amp; HAPPY NEW YEAR 2027 *</span><span class="live"><span id="mt"></span><span id="cur"></span></span></span></div>
+    <div class="line" id="sub"><span class="wrap"><span class="ghost">from Razorpay AI Labs</span><span class="live" id="st"></span></span></div>
+  </div>
+  <div id="right">
+    <div class="bar"></div>
+    <i class="dot" style="left:20px;background:#ff5f56"></i><i class="dot" style="left:46px;background:#ffbd2e"></i><i class="dot" style="left:72px;background:#27c93f"></i>
+    <div id="tab">razorpay_ai_labs_tree.js</div><div id="lang">JavaScript</div>
+    <div id="code"><div id="cin"><div id="hl"></div></div></div>
+    <div id="foot"><i></i><span style="margin-left:48px">running &mdash; 30 fps</span>
+      <span style="position:absolute;right:30px;color:#6e7c8c">es2020 &nbsp;utf-8</span></div>
+  </div>
+</div>
+<audio id="bgm" src="jazz-christmas.mp3" loop preload="none"></audio>
+
+<script>
+const mulberry32 = a => () => {
+  a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const CLOUD = [];     // x y z, nx ny nz, r g b, born, emissive, specular, ao
+function add(p, n, c, born, o = {}) {
+  CLOUD.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], born,
+             o.emi || 0, o.spec || 0, o.ao == null ? 1 : o.ao);
+}
+</script>
+<script id="scene">
+const {cos, sin, sqrt, exp, abs, min, floor, PI} = Math;
+const rng = mulberry32(2027), TAU = 2 * PI;
+const U = (a, b) => a + (b - a) * rng();    // uniform in [a, b)
+const G = () => sqrt(-2 * Math.log(1 - rng())) * cos(TAU * rng());
+const TIERS = [[.06, .50, .34], [.22, .42, .32], [.38, .34, .30],
+               [.54, .27, .28], [.69, .20, .26], [.83, .12, .22]];
+const L = [-.4, .6, .7].map(v => v / Math.hypot(.4, .6, .7));
+                                      // ^ the sun's direction
+
+const unit = v => {                    // normalise a vector
+  const m = Math.hypot(...v);
+  return v.map(c => c / m);
+};
+
+// --- 1. trunk and snow ----------------------------------
+const BARK = [[110, 72, 40], [84, 52, 28]];
+for (let i = 0; i < 900; i++) {
+  const a = U(0, TAU);
+  add([.07 * cos(a), U(-.19, .1), .07 * sin(a)],
+      [cos(a), 0, sin(a)], BARK[i % 2], U(0, .5));
+}
+for (let i = 0; i < 3000; i++) {
+  const a = U(0, TAU), r = .58 * sqrt(rng());
+  add([r * cos(a), -.18, r * sin(a)], [0, 1, 0],
+      [196, 210, 232], U(.1, 1), {ao: 1.1});
+}
+
+// --- 2. tiers: layered boughs with scalloped hems -------
+const GREENS = [[24, 112, 54], [40, 152, 72], [66, 192, 92],
+                [124, 216, 92]];
+TIERS.forEach(([y0, R, h], k) => {
+  for (let i = 0; i < 46000 * R * h; i++) {
+    const t = rng() ** 1.4;                // denser at the hem
+    const a = U(0, TAU), sc = .5 + .5 * cos(9 * a + k);
+    const y = y0 + t * h - .05 * sc * exp(-16 * t);
+    const fr = rng() < .75 ? U(.9, 1) : U(.25, .9);
+    const r = R * (1 - t) * (1 + .1 * sc * exp(-10 * t)) * fr;
+    const n = unit([cos(a) + .3 * G(), R / h + .3 * G(),
+                    sin(a) + .3 * G()]);
+    let col = GREENS[floor(rng() * 4)];
+    if (t < .06 && fr > .9 && rng() < .1) col = [230, 242, 235];
+    const ao = (.35 + .65 * fr ** 1.5) *   // deep needles: dark
+               (.4 + .9 * (1 - t) ** 1.5); // bright hems
+    add([r * cos(a), y, r * sin(a)], n, col,
+        .2 + .38 * k + U(0, .5), {ao});
+  }
+});
+
+// --- 3. baubles: shiny spheres on every tier ------------
+const BALLS = [[205, 30, 45], [236, 182, 52], [40, 100, 225]];
+TIERS.forEach(([y0, R, h], k) => {
+  for (let j = 0; j < 7 - k; j++) {
+    const a = TAU * j / (7 - k) + 1.1 * k, tt = U(.14, .34);
+    const rr = R * (1 - tt) * 1.03, rad = .058 - .003 * k;
+    const born = 2.6 + rng();
+    for (let i = 0; i < 320; i++) {        // points on a sphere
+      const v = unit([G(), G(), G()]);
+      add([rr * cos(a) + rad * v[0],
+           y0 + tt * h - .04 + rad * v[1],
+           rr * sin(a) + rad * v[2]], v, BALLS[(j + k) % 3],
+          born, {spec: .3, emi: .5});
+    }
+  }
+});
+
+// --- 4. gifts: boxes with ribbons and bows --------------
+const SIDES = [[0, 1, 0], [1, 0, 0], [-1, 0, 0],
+               [0, 0, 1], [0, 0, -1]];
+function box(cx, cz, s, h, body, rib, born) {
+  for (let i = 0; i < 2600; i++) {
+    const q = rng() * (s + 4 * h);         // top + four sides
+    const f = q < s ? 0 : 1 + min(3, floor((q - s) / h));
+    const u = U(-s, s), v = U(-s, s), w = U(0, h);
+    const P = [cx + (f == 1 ? s : f == 2 ? -s : u),
+               -.17 + (f == 0 ? h : w),
+               cz + (f == 3 ? s : f == 4 ? -s : v)];
+    const on = abs(P[0] - cx) < .018 || abs(P[2] - cz) < .018;
+    add(P, SIDES[f], on ? rib : body, born + .6 * rng(),
+        {spec: .15});
+  }
+  for (let i = 0; i < 300; i++) {          // the bow: two loops
+    const q = unit([G(), G(), G()]), sg = rng() < .5 ? -1 : 1;
+    add([cx + sg * .04 + .034 * q[0], -.17 + h + .03 + .03 * q[1],
+         cz + .014 * q[2]], q, rib, born + .8, {spec: .3});
+  }
+}
+
+[[60, .12, .17, [205, 36, 52], [250, 205, 80]],
+ [165, .11, .15, [30, 150, 100], [246, 230, 180]],
+ [255, .10, .13, [236, 186, 60], [214, 44, 66]],
+ [335, .09, .12, [60, 120, 215], [255, 255, 255]]]
+  .forEach(([d, s, h, body, rib], i) => {
+    const a = d * PI / 180;
+    box(.52 * cos(a), .52 * sin(a), s, h, body, rib,
+        2.8 + .1 * i);
+  });
+
+// --- 5. the star: view-space, so it always faces us -----
+const STAR_T = 3.8, STAR_N = 900;
+const STAR_C = [[236, 178, 40], [255, 222, 120]];
+const STAR = Array.from({length: STAR_N}, () => {
+  const a = U(0, TAU), f = abs(cos(2.5 * (a - PI / 2))) ** 1.3;
+  return {a, r: (.045 + .06 * f) * sqrt(rng()),
+          c: STAR_C[floor(U(0, 2))]};
+});
+
+function star(t, i) {              // a glowing five-point star
+  const g = min(1, (t - STAR_T) / .4) ** .5, w = .35 * sin(2 * t);
+  const x = STAR[i].r * cos(STAR[i].a) * g;  // it sways
+  const y = STAR[i].r * sin(STAR[i].a) * g;
+  return [x * cos(w), 1.11 + y, x * sin(w)];
+}
+
+// --- 6. light, project, z-buffer -------------------------
+function shade(n, th, spec, ao) {      // lighting per point
+  const c = cos(th), s = sin(th);
+  const x = n[0] * c + n[2] * s, z = -n[0] * s + n[2] * c;
+  const dif = clamp(x * L[0] + n[1] * L[1] + z * L[2], 0, 1);
+  const refl = clamp(2 * dif * z - L[2], 0, 1);
+  return [(.2 + .8 * dif) * ao, refl ** 40 * spec];
+}
+
+function project(x0, y0, z0, th, scale = 500, tilt = .08) {
+  const c = cos(th), s = sin(th);
+  const x = x0 * c + z0 * s, z = -x0 * s + z0 * c;
+  const k = 1 / (1 - .35 * z);         // light perspective
+  const y = (y0 - .5) * cos(tilt) - z * sin(tilt);
+  return [520 + x * k * scale, 420 - y * k * scale, z];
+}
+
+// --- 7. the greeting ------------------------------------
+const MSG = "* MERRY CHRISTMAS & HAPPY NEW YEAR 2027 *";
+const SUB = "from Razorpay AI Labs";
+
+const typed = t =>
+  MSG.slice(0, clamp((t - 4.6) * 16, 0, MSG.length) | 0);
+
+const subTyped = t =>
+  SUB.slice(0, clamp((t - 7.6) * 20, 0, SUB.length) | 0);
+</script>
+<script>
+const ATLAS_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP9wAAAI/3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI/3AAAAj/cAAAAAAAAAAI/3AAAAj/cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACs//8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJz/////AAAAAACc/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0DwAAADQPAC0/////wAA0DwAAADQPAAAAAAAAAAAAAAAAAAAAAAAAKwUAC2Q1JJoLJHVkmcAAKwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE7yLfAC7KUad8/////wCuSdAn/P///+QwyVCoAGWVhXIAAAAAAAAAAAAAAAAAAAAAbfKAAADOMNsAAG3zgD6aAC+VXwJWbifd0QAAaYSiAAAg3dEAAAAAAAAAAAAAAAAAAAAAAAAAAAB/7OhUWscfJt7DMrTr6d49yBDg3j/HEOG8O7Tu6UnVNAIAAGbe9qj//////////////////////////////////////////////////////////////////w==";
+(() => {
+"use strict";
+const W = 1920, H = 1080, SPLIT = 1040, TOP = 56, BOT = 50;
+const CW = 5, CH = 10, WC = 208, HC = 86, DUR = 12, LH = 28;
+const BW = SPLIT, BH = H - TOP, GH = HC * CH;     // body 1040 x 1024
+const params = new URLSearchParams(location.search);
+const FREEZE = params.has("t") ? parseFloat(params.get("t")) : null;
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------- point cloud
+const N = CLOUD.length / 13, A = Float32Array.from(CLOUD);
+const rj = mulberry32(5), RJ = new Float32Array(N + STAR_N);
+for (let i = 0; i < RJ.length; i++) RJ[i] = rj();
+
+// glyph atlas: 0 blank, 1..9 a brightness ramp, 10 a full block
+const ATLAS = Float32Array.from(atob(ATLAS_B64), c => c.charCodeAt(0) / 255);
+
+// snowfall
+const NFL = 170, sr = mulberry32(3);
+const FX = Array.from({length: NFL}, () => sr() * SPLIT);
+const FY = Array.from({length: NFL}, () => sr() * 860);
+const FV = Array.from({length: NFL}, () => 40 + sr() * 70);
+const FP = Array.from({length: NFL}, () => sr() * 6.28);
+const mod = (a, b) => ((a % b) + b) % b;
+
+// ---------------------------------------------------------- canvases
+const cv = $("tree"), ctx = cv.getContext("2d");
+const img = ctx.createImageData(BW, GH), u32 = new Uint32Array(img.data.buffer);
+const SW = BW / 4, SH = GH / 4;                       // bloom works at 1/4
+const small = document.createElement("canvas");
+small.width = SW; small.height = SH;
+const sctx = small.getContext("2d"), simg = sctx.createImageData(SW, SH);
+
+const overlay = document.createElement("canvas");     // scanlines + vignette
+overlay.width = BW; overlay.height = BH;
+{
+  const o = overlay.getContext("2d"), d = o.createImageData(BW, BH);
+  for (let y = 0; y < BH; y++) for (let x = 0; x < BW; x++) {
+    const sc = y % 3 == 0 ? .9 : 1;
+    const e = Math.max(0, Math.hypot((x - 520) / 560, (y - 500) / 620) - .45);
+    const v = Math.round(255 * sc * (1 - .42 * Math.min(1, e) ** 1.2)), k = 4 * (y * BW + x);
+    d.data[k] = d.data[k + 1] = d.data[k + 2] = v; d.data[k + 3] = 255;
+  }
+  o.putImageData(d, 0, 0);
+}
+
+// ---------------------------------------------------------- bloom
+function boxes(sigma, n) {                            // n box blurs ~ a gaussian
+  const wi = Math.sqrt(12 * sigma * sigma / n + 1);
+  let wl = Math.floor(wi); if (wl % 2 == 0) wl--;
+  const m = Math.round((12 * sigma * sigma - n * wl * wl - 4 * n * wl - 3 * n) / (-4 * wl - 4));
+  return Array.from({length: n}, (_, i) => ((i < m ? wl : wl + 2) - 1) / 2);
+}
+const R1 = boxes(2.5, 3), R2 = boxes(8, 3);
+const plane = () => new Float32Array(SW * SH);
+const bufA = plane(), bufB = plane();
+function blurH(s, d, r) {
+  const k = 1 / (2 * r + 1);
+  for (let y = 0; y < SH; y++) {
+    const o = y * SW; let acc = s[o] * r;
+    for (let i = 0; i < r; i++) acc += s[o + Math.min(i, SW - 1)];
+    for (let x = 0; x < SW; x++) {
+      acc += s[o + Math.min(x + r, SW - 1)];
+      d[o + x] = acc * k;
+      acc -= s[o + Math.max(x - r, 0)];
+    }
+  }
+}
+function blurV(s, d, r) {
+  const k = 1 / (2 * r + 1);
+  for (let x = 0; x < SW; x++) {
+    let acc = s[x] * r;
+    for (let i = 0; i < r; i++) acc += s[Math.min(i, SH - 1) * SW + x];
+    for (let y = 0; y < SH; y++) {
+      acc += s[Math.min(y + r, SH - 1) * SW + x];
+      d[y * SW + x] = acc * k;
+      acc -= s[Math.max(y - r, 0) * SW + x];
+    }
+  }
+}
+function gauss(src, radii, out, weight, first) {      // out (+)= weight * blur(src)
+  let s = src;
+  for (const r of radii) { blurH(s, bufA, r); blurV(bufA, bufB, r); s = bufB; }
+  for (let i = 0; i < out.length; i++) out[i] = (first ? 0 : out[i]) + weight * s[i];
+}
+const chan = [plane(), plane(), plane()], glow = [plane(), plane(), plane()];
+function bloom() {
+  for (let y = 0; y < SH; y++) for (let x = 0; x < SW; x++) {
+    let r = 0, g = 0, b = 0;
+    for (let dy = 0; dy < 4; dy++) {
+      let p = (y * 4 + dy) * BW + x * 4;
+      for (let dx = 0; dx < 4; dx++, p++) {
+        const v = u32[p]; r += v & 255; g += (v >> 8) & 255; b += (v >> 16) & 255;
+      }
+    }
+    const i = y * SW + x;
+    chan[0][i] = Math.max(0, r / 16 - 70); chan[1][i] = Math.max(0, g / 16 - 70);
+    chan[2][i] = Math.max(0, b / 16 - 70);
+  }
+  for (let c = 0; c < 3; c++) {
+    gauss(chan[c], R1, glow[c], .9, true);
+    gauss(chan[c], R2, glow[c], 1.1, false);
+  }
+  const d = simg.data;
+  for (let i = 0; i < SW * SH; i++) {
+    d[4 * i] = glow[0][i]; d[4 * i + 1] = glow[1][i]; d[4 * i + 2] = glow[2][i]; d[4 * i + 3] = 255;
+  }
+  sctx.putImageData(simg, 0, 0);
+}
+
+// ---------------------------------------------------------- frame
+const win = new Int32Array(HC * WC), zb = new Float32Array(HC * WC);
+const ch = new Uint8Array(HC * WC), rc = new Float32Array(HC * WC * 3);
+
+function setFlake(f, far) {
+  const k = f.k; ch[k] = far ? 2 : 6;
+  rc[3 * k] = far ? 85 : 190; rc[3 * k + 1] = far ? 100 : 205; rc[3 * k + 2] = far ? 125 : 230;
+}
+function flakes(t, from, to, onlyEmpty) {
+  for (let f = from; f < to; f++) {
+    const x = mod(FX[f] + 20 * Math.sin(t * .8 + FP[f]), SPLIT), y = mod(FY[f] + FV[f] * t, 860);
+    const c = Math.floor(x / CW), r = Math.floor(y / CH);
+    if (c < 0 || c >= WC || r < 0 || r >= HC) continue;
+    const k = r * WC + c;
+    if (onlyEmpty && ch[k] != 0) continue;
+    setFlake({k}, f % 2 == 0);
+  }
+}
+
+function cells(t) {                                   // z-buffer the cloud into cells
+  const th = 30 * t * Math.PI / 180;
+  zb.fill(-1e9); win.fill(-1);
+  let alive = 0;
+  for (let i = 0; i < N; i++) {
+    const o = i * 13;
+    if (A[o + 9] > t) continue;
+    alive++;
+    const p = project(A[o], A[o + 1], A[o + 2], th);
+    const c = Math.floor(p[0] / CW), r = Math.floor(p[1] / CH);
+    if (c < 0 || c >= WC || r < 0 || r >= HC) continue;
+    const k = r * WC + c;
+    if (p[2] > zb[k]) { zb[k] = p[2]; win[k] = i; }
+  }
+  if (t >= STAR_T) for (let j = 0; j < STAR_N; j++) {
+    const q = star(t, j), p = project(q[0], q[1], q[2], 0);
+    const c = Math.floor(p[0] / CW), r = Math.floor(p[1] / CH);
+    if (c < 0 || c >= WC || r < 0 || r >= HC) continue;
+    const k = r * WC + c;
+    if (p[2] > zb[k]) { zb[k] = p[2]; win[k] = N + j; }
+  }
+  const NORM_STAR = [0, 0, 1];
+  for (let k = 0; k < win.length; k++) {
+    const i = win[k]; if (i < 0) continue;
+    let n, C, born, E, S, ao, tw = 1, thp = th;
+    if (i >= N) {
+      n = NORM_STAR; C = STAR[i - N].c; born = STAR_T; E = .55; S = 0; ao = 1; thp = 0;
+      tw = .88 + .12 * Math.sin(t * 6);
+    } else {
+      const o = i * 13;
+      n = [A[o + 3], A[o + 4], A[o + 5]]; C = [A[o + 6], A[o + 7], A[o + 8]];
+      born = A[o + 9]; E = A[o + 10]; S = A[o + 11]; ao = A[o + 12];
+    }
+    const [lit, spec] = shade(n, thp, S, ao);
+    const z = zb[k];
+    let fog = .62 + .38 * clamp(z + .5, 0, 1); fog = 1 - (1 - fog) * (1 - E);
+    const base = (lit * (1 - E) + E * tw) * fog;
+    const fl = clamp(1 - (t - born) / .3, 0, 1) * .75;
+    let mx = 0;
+    for (let c = 0; c < 3; c++) {
+      let v = C[c] * base + 200 * spec;
+      v = clamp((v * (1 - fl) + 255 * fl) * 1.32, 0, 255);
+      rc[3 * k + c] = v; if (v > mx) mx = v;
+    }
+    const lum = mx / 255;
+    let lev = clamp(Math.round(1 + 8.99 * lum ** .7 + 1.1 * (RJ[i] - .5)), 3, 10);
+    ch[k] = E > .5 ? 10 : Math.min(lev, 9);
+  }
+  return alive + (t >= STAR_T ? STAR_N : 0);
+}
+
+function paint() {
+  u32.fill(0xFF000000);
+  for (let k = 0; k < ch.length; k++) {
+    const g = ch[k]; if (!g) continue;
+    const r = rc[3 * k], gg = rc[3 * k + 1], b = rc[3 * k + 2];
+    const x0 = (k % WC) * CW, y0 = Math.floor(k / WC) * CH, a0 = g * CW * CH;
+    for (let dy = 0; dy < CH; dy++) {
+      let p = (y0 + dy) * BW + x0;
+      for (let dx = 0; dx < CW; dx++, p++) {
+        const v = ATLAS[a0 + dy * CW + dx];
+        if (v > 0) u32[p] = 0xFF000000 | ((b * v) << 16) | ((gg * v) << 8) | (r * v);
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------- code panel
+const SRC = $("scene").textContent.replace(/^\n+|\n+$/g, "").split("\n");
+const KW = new Set(["const", "let", "function", "return", "for", "if", "of", "in", "new", "else"]);
+const TOKEN = /(\/\/.*$)|("[^"]*"|'[^']*')|(\.?\d+(?:\.\d+)?)|([A-Za-z_$][\w$]*)|(\s+|.)/g;
+function tokens(line) {
+  if (line.trim().startsWith("// ---")) return [[line, "sec"]];
+  const out = [];
+  for (const m of line.matchAll(TOKEN)) {
+    const s = m[0]; let k = "txt";
+    if (m[1]) k = "com"; else if (m[2]) k = "str"; else if (m[3]) k = "num";
+    else if (m[4]) k = KW.has(s) ? "kw" : line[m.index + s.length] == "(" ? "fn" : "txt";
+    out.push([s, k]);
+  }
+  return out;
+}
+const cin = $("cin"), hl = $("hl");
+SRC.forEach((line, i) => {
+  const row = document.createElement("div"); row.className = "l";
+  const n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
+  row.appendChild(n);
+  for (const [s, k] of tokens(line)) {
+    const sp = document.createElement("span"); sp.className = k; sp.textContent = s; row.appendChild(sp);
+  }
+  cin.appendChild(row);
+});
+const lineOf = (m, plus = 0) => SRC.findIndex(l => l.includes(m)) + plus;
+const KEYS = [[0, 0], [.3, lineOf("// --- 1.")], [1.2, lineOf("// --- 2.", 6)],
+  [2.5, lineOf("// --- 3.", 3)], [3.1, lineOf("// --- 4.", 2)], [3.8, lineOf("// --- 5.")],
+  [4.4, lineOf("// --- 6.")], [4.6, lineOf("// --- 7.", 1)], [7.6, lineOf("const SUB")],
+  [12, SRC.length - 4]];
+function smoothLine(t) {
+  for (let i = 1; i < KEYS.length; i++) if (t <= KEYS[i][0]) {
+    const [t0, l0] = KEYS[i - 1], [t1, l1] = KEYS[i];
+    return l0 + (l1 - l0) * (t - t0) / (t1 - t0);
+  }
+  return KEYS[KEYS.length - 1][1];
+}
+
+// ---------------------------------------------------------- DOM refs
+const msgEl = $("mt"), cur = $("cur"), subEl = $("st"), rot = $("rot"), par = $("par");
+let lastTxt = "", lastSub = "";
+
+function draw(t) {
+  ch.fill(0);
+  flakes(t, 0, 100, false);
+  const npts = cells(t);
+  flakes(t, 100, NFL, true);
+  paint();
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#000"; ctx.fillRect(0, 0, BW, BH);
+  ctx.putImageData(img, 0, 0);
+  bloom();
+  ctx.globalCompositeOperation = "lighter";
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(small, 0, 0, SW, SH, 0, 0, BW, GH);
+  ctx.globalCompositeOperation = "multiply";
+  ctx.drawImage(overlay, 0, 0);
+  ctx.globalCompositeOperation = "source-over";
+
+  const txt = typed(t), sub = subTyped(t);
+  if (txt !== lastTxt) { msgEl.textContent = txt; lastTxt = txt; }
+  cur.style.visibility = txt && (txt.length < MSG.length || Math.floor(t * 2) % 2 == 0) ? "visible" : "hidden";
+  if (sub !== lastSub) { subEl.textContent = sub; lastSub = sub; }
+  rot.textContent = "rotation " + ((30 * t) % 360).toFixed(1).padStart(5) + "\u00b0";
+  par.textContent = "particles " + npts.toLocaleString("en-US");
+  const al = smoothLine(t), off = Math.max(0, al * LH - 430);
+  cin.style.transform = `translateY(${-off}px)`;
+  hl.style.top = (20 + al * LH - 2) + "px";
+}
+
+// ---------------------------------------------------------- layout, loop, controls
+const stage = $("stage");
+function fit() {
+  const s = Math.min(innerWidth / W, innerHeight / H);
+  stage.style.transform = `translate(${(innerWidth - W * s) / 2}px, ${(innerHeight - H * s) / 2}px) scale(${s})`;
+}
+addEventListener("resize", fit); fit();
+
+let t = FREEZE ?? 0, playing = FREEZE == null, last = performance.now(), frames = 0, t0 = last;
+const stats = window.__stats = {frames: 0, ms: 0};
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = now - last;
+  if (dt < 31) return;
+  last = now;
+  if (playing) t = (t + Math.min(dt, 100) / 1000) % DUR;
+  const a = performance.now(); draw(t); stats.ms += performance.now() - a; stats.frames++;
+}
+draw(t);
+requestAnimationFrame(tick);
+
+const bgm = $("bgm"), snd = $("snd"), pp = $("pp");
+pp.onclick = () => { playing = !playing; pp.textContent = playing ? "\u275a\u275a" : "\u25b6"; };
+snd.onclick = () => {
+  if (bgm.paused) { bgm.volume = .8; bgm.play().then(() => snd.textContent = "\u266a sound on").catch(() => {}); }
+  else { bgm.pause(); snd.textContent = "\u266a sound off"; }
+};
+window.__setTime = v => { playing = false; t = v; draw(t); };
+})();
+
+</script>
+</body>
+</html>
