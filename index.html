@@ -6,7 +6,7 @@
 <title>Merry Christmas from Razorpay AI Labs</title>
 <style>
 html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; }
-#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+#stage { position: absolute; left: 0; top: 0; width: 1040px; height: 1080px; transform-origin: 0 0;
   background: #000; color: #c9d1d9; overflow: hidden;
   font-family: "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace; }
 .bar { position: absolute; left: 0; top: 0; height: 55px; background: #121824; border-bottom: 1px solid #222c3e; }
@@ -19,6 +19,13 @@ html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; }
 #ctl button { font-family: inherit; font-size: 16px; color: #c9d1d9; background: #0e131c; border: 1px solid #2d3a50;
   border-radius: 6px; padding: 0 12px; height: 36px; cursor: pointer; }
 #ctl button:hover { background: #172033; }
+#big { position: absolute; left: 420px; top: 380px; width: 200px; height: 200px; z-index: 5; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  background: rgba(8,16,32,.72); border: 3px solid #3395ff; color: #fff; font-family: inherit;
+  box-shadow: 0 0 40px rgba(51,149,255,.45); }
+#big:hover { background: rgba(14,32,64,.85); box-shadow: 0 0 60px rgba(51,149,255,.7); }
+#bigi { font-size: 72px; line-height: 72px; }
+#bigl { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
 #tree { position: absolute; left: 0; top: 56px; width: 1040px; height: 1024px; }
 .line { position: absolute; left: 0; width: 1040px; text-align: center; white-space: pre; }
 .wrap { position: relative; display: inline-block; }
@@ -28,23 +35,6 @@ html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; }
   text-shadow: 0 0 10px rgba(255,84,100,.65), 0 0 28px rgba(255,84,100,.35); }
 #cur { display: inline-block; width: 18px; height: 38px; margin-left: 2px; background: #ff5464; vertical-align: -6px; }
 #sub { top: 996px; font-weight: bold; font-size: 28px; line-height: 34px; color: #3395ff; text-shadow: 0 0 10px rgba(51,149,255,.5); }
-#right { position: absolute; left: 1040px; top: 0; width: 880px; height: 1080px; background: #0e131c;
-  border-left: 2px solid #222c3e; box-sizing: border-box; }
-#right .bar { width: 878px; }
-.dot { position: absolute; top: 20px; width: 14px; height: 14px; border-radius: 50%; }
-#tab { position: absolute; left: 138px; top: 12px; width: 330px; height: 44px; background: #0e131c;
-  font-size: 19px; line-height: 44px; padding-left: 20px; box-sizing: border-box; }
-#lang { position: absolute; right: 30px; top: 16px; font-size: 19px; color: #6e7c8c; }
-#code { position: absolute; left: 0; top: 56px; width: 878px; height: 974px; overflow: hidden; }
-#cin { position: absolute; left: 0; top: 0; width: 878px; padding-top: 20px; }
-#hl { position: absolute; left: 0; width: 878px; height: 28px; background: rgba(34,54,86,.6); }
-.l { position: relative; height: 28px; line-height: 28px; font-size: 20px; white-space: pre; }
-.n { display: inline-block; width: 60px; margin-right: 20px; text-align: right; color: #465262; }
-.kw { color: #ff7b72; } .str { color: #a5d6ff; } .num { color: #79c0ff; } .com { color: #6e7c8c; }
-.fn { color: #d2a8ff; } .txt { color: #c9d1d9; } .sec { color: #7ee787; }
-#foot { position: absolute; left: 0; top: 1030px; width: 878px; height: 49px; background: #121824;
-  border-top: 1px solid #222c3e; font-size: 19px; line-height: 48px; color: #96a2b2; }
-#foot i { position: absolute; left: 24px; top: 19px; width: 12px; height: 12px; border-radius: 50%; background: #27c93f; }
 </style>
 </head>
 <body>
@@ -54,22 +44,15 @@ html, body { margin: 0; height: 100%; background: #05070b; overflow: hidden; }
     <div id="badge">RAZORPAY AI LABS</div>
     <div class="tel" id="rot" style="left:290px"></div>
     <div class="tel" id="par" style="left:560px"></div>
-    <div id="ctl"><button id="pp" title="Pause or play">&#10074;&#10074;</button>
-      <button id="snd" title="Turn the music on or off">&#9834; sound off</button></div>
+    <div id="ctl"><button id="pp" title="Pause or resume">&#10074;&#10074;</button>
+      <button id="snd" title="Mute or unmute the music">&#9834; sound on</button></div>
+    <button id="big" aria-label="Play"><span id="bigi">&#9654;</span><span id="bigl">Play</span></button>
     <canvas id="tree" width="1040" height="1024"></canvas>
     <div class="line" id="greet"><span class="wrap"><span class="ghost">* MERRY CHRISTMAS &amp; HAPPY NEW YEAR 2027 *</span><span class="live"><span id="mt"></span><span id="cur"></span></span></span></div>
     <div class="line" id="sub"><span class="wrap"><span class="ghost">from Razorpay AI Labs</span><span class="live" id="st"></span></span></div>
   </div>
-  <div id="right">
-    <div class="bar"></div>
-    <i class="dot" style="left:20px;background:#ff5f56"></i><i class="dot" style="left:46px;background:#ffbd2e"></i><i class="dot" style="left:72px;background:#27c93f"></i>
-    <div id="tab">razorpay_ai_labs_tree.js</div><div id="lang">JavaScript</div>
-    <div id="code"><div id="cin"><div id="hl"></div></div></div>
-    <div id="foot"><i></i><span style="margin-left:48px">running &mdash; 30 fps</span>
-      <span style="position:absolute;right:30px;color:#6e7c8c">es2020 &nbsp;utf-8</span></div>
-  </div>
 </div>
-<audio id="bgm" src="jazz-christmas.mp3" loop preload="none"></audio>
+<audio id="bgm" src="jazz-christmas.mp3" preload="auto"></audio>
 
 <script>
 const mulberry32 = a => () => {
@@ -230,7 +213,7 @@ const subTyped = t =>
 const ATLAS_B64 = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACP9wAAAI/3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAI/3AAAAj/cAAAAAAAAAAI/3AAAAj/cAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACs//8YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJz/////AAAAAACc/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0DwAAADQPAC0/////wAA0DwAAADQPAAAAAAAAAAAAAAAAAAAAAAAAKwUAC2Q1JJoLJHVkmcAAKwUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE7yLfAC7KUad8/////wCuSdAn/P///+QwyVCoAGWVhXIAAAAAAAAAAAAAAAAAAAAAbfKAAADOMNsAAG3zgD6aAC+VXwJWbifd0QAAaYSiAAAg3dEAAAAAAAAAAAAAAAAAAAAAAAAAAAB/7OhUWscfJt7DMrTr6d49yBDg3j/HEOG8O7Tu6UnVNAIAAGbe9qj//////////////////////////////////////////////////////////////////w==";
 (() => {
 "use strict";
-const W = 1920, H = 1080, SPLIT = 1040, TOP = 56, BOT = 50;
+const W = 1040, H = 1080, SPLIT = 1040, TOP = 56, BOT = 50;
 const CW = 5, CH = 10, WC = 208, HC = 86, DUR = 12, LH = 28;
 const BW = SPLIT, BH = H - TOP, GH = HC * CH;     // body 1040 x 1024
 const params = new URLSearchParams(location.search);
@@ -424,44 +407,6 @@ function paint() {
   }
 }
 
-// ---------------------------------------------------------- code panel
-const SRC = $("scene").textContent.replace(/^\n+|\n+$/g, "").split("\n");
-const KW = new Set(["const", "let", "function", "return", "for", "if", "of", "in", "new", "else"]);
-const TOKEN = /(\/\/.*$)|("[^"]*"|'[^']*')|(\.?\d+(?:\.\d+)?)|([A-Za-z_$][\w$]*)|(\s+|.)/g;
-function tokens(line) {
-  if (line.trim().startsWith("// ---")) return [[line, "sec"]];
-  const out = [];
-  for (const m of line.matchAll(TOKEN)) {
-    const s = m[0]; let k = "txt";
-    if (m[1]) k = "com"; else if (m[2]) k = "str"; else if (m[3]) k = "num";
-    else if (m[4]) k = KW.has(s) ? "kw" : line[m.index + s.length] == "(" ? "fn" : "txt";
-    out.push([s, k]);
-  }
-  return out;
-}
-const cin = $("cin"), hl = $("hl");
-SRC.forEach((line, i) => {
-  const row = document.createElement("div"); row.className = "l";
-  const n = document.createElement("span"); n.className = "n"; n.textContent = i + 1;
-  row.appendChild(n);
-  for (const [s, k] of tokens(line)) {
-    const sp = document.createElement("span"); sp.className = k; sp.textContent = s; row.appendChild(sp);
-  }
-  cin.appendChild(row);
-});
-const lineOf = (m, plus = 0) => SRC.findIndex(l => l.includes(m)) + plus;
-const KEYS = [[0, 0], [.3, lineOf("// --- 1.")], [1.2, lineOf("// --- 2.", 6)],
-  [2.5, lineOf("// --- 3.", 3)], [3.1, lineOf("// --- 4.", 2)], [3.8, lineOf("// --- 5.")],
-  [4.4, lineOf("// --- 6.")], [4.6, lineOf("// --- 7.", 1)], [7.6, lineOf("const SUB")],
-  [12, SRC.length - 4]];
-function smoothLine(t) {
-  for (let i = 1; i < KEYS.length; i++) if (t <= KEYS[i][0]) {
-    const [t0, l0] = KEYS[i - 1], [t1, l1] = KEYS[i];
-    return l0 + (l1 - l0) * (t - t0) / (t1 - t0);
-  }
-  return KEYS[KEYS.length - 1][1];
-}
-
 // ---------------------------------------------------------- DOM refs
 const msgEl = $("mt"), cur = $("cur"), subEl = $("st"), rot = $("rot"), par = $("par");
 let lastTxt = "", lastSub = "";
@@ -489,9 +434,6 @@ function draw(t) {
   if (sub !== lastSub) { subEl.textContent = sub; lastSub = sub; }
   rot.textContent = "rotation " + ((30 * t) % 360).toFixed(1).padStart(5) + "\u00b0";
   par.textContent = "particles " + npts.toLocaleString("en-US");
-  const al = smoothLine(t), off = Math.max(0, al * LH - 430);
-  cin.style.transform = `translateY(${-off}px)`;
-  hl.style.top = (20 + al * LH - 2) + "px";
 }
 
 // ---------------------------------------------------------- layout, loop, controls
@@ -502,26 +444,51 @@ function fit() {
 }
 addEventListener("resize", fit); fit();
 
-let t = FREEZE ?? 0, playing = FREEZE == null, last = performance.now(), frames = 0, t0 = last;
+const POSTER = 11.9;                       // the finished tree, shown before Play
+let t = FREEZE ?? POSTER, playing = false, state = FREEZE == null ? "ready" : "freeze", last = performance.now();
 const stats = window.__stats = {frames: 0, ms: 0};
+const bgm = $("bgm"), snd = $("snd"), pp = $("pp"), big = $("big"), bigLabel = $("bigl");
+function setState(s) {
+  state = s;
+  big.style.display = s === "ready" || s === "ended" ? "flex" : "none";
+  bigLabel.textContent = s === "ended" ? "Replay" : "Play";
+  big.firstElementChild.textContent = s === "ended" ? "\u21bb" : "\u25b6";
+  pp.style.visibility = s === "playing" || s === "paused" ? "visible" : "hidden";
+  pp.textContent = s === "paused" ? "\u25b6" : "\u275a\u275a";
+}
+function volume() {                         // fade in 0.4 s, fade out over the last 2 s
+  return Math.max(0, Math.min(.8, .8 * t / .4, .8 * (DUR - t) / 2));
+}
 function tick(now) {
   requestAnimationFrame(tick);
   const dt = now - last;
   if (dt < 31) return;
   last = now;
-  if (playing) t = (t + Math.min(dt, 100) / 1000) % DUR;
+  if (playing) {
+    t += Math.min(dt, 100) / 1000;
+    if (t >= DUR) {                         // play once, then stop on the finished tree
+      t = POSTER; playing = false; bgm.pause(); setState("ended");
+    } else bgm.volume = volume();
+  }
   const a = performance.now(); draw(t); stats.ms += performance.now() - a; stats.frames++;
 }
+function start() {
+  t = 0; playing = true; setState("playing");
+  try { bgm.currentTime = 0; bgm.volume = 0; const p = bgm.play(); if (p) p.catch(() => {}); } catch (e) {}
+}
+big.onclick = start;
+pp.onclick = () => {
+  if (state === "playing") { playing = false; bgm.pause(); setState("paused"); }
+  else if (state === "paused") { playing = true; bgm.play().catch(() => {}); setState("playing"); }
+};
+snd.onclick = () => {
+  bgm.muted = !bgm.muted;
+  snd.textContent = bgm.muted ? "\u266a sound off" : "\u266a sound on";
+};
+window.__setTime = v => { playing = false; setState("freeze"); t = v; draw(t); };
+setState(state);
 draw(t);
 requestAnimationFrame(tick);
-
-const bgm = $("bgm"), snd = $("snd"), pp = $("pp");
-pp.onclick = () => { playing = !playing; pp.textContent = playing ? "\u275a\u275a" : "\u25b6"; };
-snd.onclick = () => {
-  if (bgm.paused) { bgm.volume = .8; bgm.play().then(() => snd.textContent = "\u266a sound on").catch(() => {}); }
-  else { bgm.pause(); snd.textContent = "\u266a sound off"; }
-};
-window.__setTime = v => { playing = false; t = v; draw(t); };
 })();
 
 </script>
