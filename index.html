@@ -447,36 +447,41 @@ function tick(now) {
   const a = performance.now(); draw(t); stats.ms += performance.now() - a; stats.frames++;
 }
 
-// music: loops on its own; browsers only allow sound after a click, so the first click
-// or key press anywhere starts it (the sound button turns it off and on)
-const bgm = $("bgm"), snd = $("snd");
-let userOff = false;
+// music: starts by itself when the page loads and loops. Browsers may refuse sound until
+// the visitor does something on the page, so if that happens the first click, tap or key
+// press anywhere starts it. The button on top stops and restarts the music at any time.
+const bgm = $("bgm"), snd = $("snd"), pp = $("pp");
+let userOff = false, audioWas = false;
+const GESTURES = ["pointerdown", "touchend", "click", "keydown"];
 function startAudio() {
   bgm.volume = .8;
   const p = bgm.play();
-  if (p) p.then(() => { snd.textContent = "\u266a sound on"; }).catch(() => {});
+  if (p) p.then(() => {
+    snd.textContent = "\u266a sound on";
+    GESTURES.forEach(g => removeEventListener(g, firstGesture));
+  }).catch(() => {});                                        // blocked: wait for a gesture
 }
 function firstGesture(ev) {
-  if (ev.target.closest && ev.target.closest("#snd")) return;
-  removeEventListener("pointerdown", firstGesture); removeEventListener("keydown", firstGesture);
+  if (ev.target.closest && ev.target.closest("#ctl")) return;   // the buttons do their own thing
   if (!userOff && bgm.paused) startAudio();
 }
-const pp = $("pp");
-let audioWas = false;                                        // was the music playing when paused?
 pp.onclick = () => {
   playing = !playing;
   pp.textContent = playing ? "\u275a\u275a" : "\u25b6";
   if (!playing) { audioWas = !bgm.paused; bgm.pause(); }
   else if (audioWas && !userOff) startAudio();
 };
-snd.textContent = "\u266a sound off";
 snd.onclick = () => {
   if (bgm.paused) { userOff = false; startAudio(); }
   else { userOff = true; bgm.pause(); snd.textContent = "\u266a sound off"; }
 };
+bgm.addEventListener("error", () => {                        // file missing or not playable
+  snd.textContent = "\u266a music file not found";
+});
 if (FREEZE == null) {
-  startAudio();                                              // works if the browser allows it
-  addEventListener("pointerdown", firstGesture); addEventListener("keydown", firstGesture);
+  snd.textContent = "\u266a tap for sound";                  // shown only if autoplay is blocked
+  startAudio();                                              // try to start on page load
+  GESTURES.forEach(g => addEventListener(g, firstGesture));
 }
 window.__setTime = v => { playing = false; t = v; draw(t); };
 draw(t);
